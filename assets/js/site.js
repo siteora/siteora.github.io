@@ -212,7 +212,7 @@
   function briefText() {
     if (!form) return '';
     var g = function (n) { var el = form.elements[n]; return el && el.value ? el.value.trim() : ''; };
-    var parts = ['أهلاً SITEORA 👋', 'ده بريف مشروعي:'];
+    var parts = ['أهلاً SITEORA', 'ده بريف مشروعي:'];
     var who = [g('name') && 'الاسم: ' + g('name'), g('brand') && 'البراند: ' + g('brand'), g('links') && 'لينك: ' + g('links')].filter(Boolean);
     if (who.length) parts.push('— مين أنا —', who.join('\n'));
     var idea = [g('what') && 'عايز أعمل: ' + g('what'), g('about') && 'عن النشاط: ' + g('about'), g('goal') && 'الهدف: ' + g('goal')].filter(Boolean);
