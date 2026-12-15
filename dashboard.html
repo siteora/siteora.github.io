@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SITEORA — لوحة التحكم</title>
+<meta name="description" content="لوحة داخلية لنظرة سريعة على صفحات موقع SITEORA وحجم المحتوى وأماكن التعديل.">
+
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101A35">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SITEORA">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="SITEORA — لوحة التحكم">
+<meta property="og:description" content="لوحة داخلية لنظرة سريعة على صفحات موقع SITEORA وحجم المحتوى وأماكن التعديل.">
+<meta property="og:url" content="https://siteora.github.io/dashboard.html">
+<meta property="og:image" content="https://siteora.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/alexandria-800-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plexarabic-400-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/spacegrotesk-500-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+
+<style>
+.dash__stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:clamp(10px,1.4vw,16px);margin-top:clamp(22px,3vw,34px)}
+.dstat{border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:clamp(16px,2vw,22px)}
+.dstat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(26px,3.2vw,38px);line-height:1;color:var(--ink)}
+.dstat span{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.dtable{width:100%;border-collapse:collapse;margin-top:clamp(18px,2.4vw,28px);font-size:14px}
+.dtable th{font-family:var(--en);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:right;font-weight:500;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+.dtable td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.dtable tr:hover td{background:#fff}
+.dp a{font-family:var(--en);direction:ltr;display:inline-block;color:var(--iris);font-size:13px}
+.dl{font-weight:600;white-space:nowrap}
+.dt{color:var(--deep);max-width:34ch}
+.dn{font-family:var(--en);direction:ltr;text-align:right;color:var(--muted);white-space:nowrap}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(12px,1.6vw,18px);margin-top:clamp(18px,2.4vw,26px)}
+.dcard{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:clamp(16px,1.9vw,22px)}
+.dcard h4{margin:0 0 10px;font-size:15px;font-weight:700}
+.dcard p{margin:0;font-size:13.5px;line-height:1.85;color:var(--deep)}
+.dcard code{font-family:var(--en);direction:ltr;display:inline-block;font-size:12px;background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:2px 7px;margin-top:10px;color:var(--ink)}
+.dlist{list-style:none;margin:0;padding:0;display:grid;gap:11px;margin-top:clamp(16px,2vw,24px)}
+.dlist li{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.8;color:var(--deep);max-width:76ch}
+.dlist li b{font-weight:600;color:var(--ink)}
+.dtick{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:rgba(118,82,214,.12);color:var(--iris);font-size:11px;margin-top:3px;font-family:var(--en)}
+.dlist--todo .dtick{background:#fff;border:1px solid var(--line);color:var(--muted)}
+@media (max-width:760px){
+  .dtable{display:block;font-size:13px}
+  .dtable thead{display:none}
+  .dtable tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .dtable td{border:0;padding:0}
+  .dtable .dt{grid-column:1/-1;order:3;font-size:12.5px}
+  .dtable .dn:last-child{display:none}
+  .dp a{font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="hdr" id="hdr">
+  <div class="hdr__in">
+    <a class="hdr__brand" href="/" aria-label="SITEORA — الرئيسية">
+      <svg viewBox="0 0 160 100" aria-hidden="true"><path class="eye-o" d="M10 50C31 20 52 13 80 13s49 7 70 37c-21 30-42 37-70 37S31 80 10 50Z"/><circle class="eye-i" cx="80" cy="50" r="15"/></svg>
+      <span>SITEORA</span>
+    </a>
+    <nav class="hdr__nav" aria-label="التنقل الرئيسي">
+      <a href="/">الرئيسية</a>
+      <a href="/services.html">الخدمات</a>
+      <a href="/work.html">شغلنا</a>
+      <a href="/process.html">إزاي بنفكر</a>
+    </nav>
+    <div class="hdr__end">
+      <a class="btn hdr__cta" href="/contact.html">يلا نتكلم</a>
+      <button class="hdr__burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-open="false">
+  <nav aria-label="قائمة الموبايل">
+    <a href="/"><i>01</i> الرئيسية</a>
+    <a href="/services.html"><i>02</i> الخدمات</a>
+    <a href="/work.html"><i>03</i> شغلنا</a>
+    <a href="/process.html"><i>04</i> إزاي بنفكر</a>
+    <a href="/contact.html"><i>05</i> يلا نتكلم</a>
+  </nav>
+  <div class="menu__foot">
+    <span>واتساب مباشر</span>
+    <a class="ftr__num" href="https://wa.me/201032878198">01032878198</a>
+    <a class="ftr__num" href="https://wa.me/201066357646">01066357646</a>
+  </div>
+</div>
+<main id="main">
+
+  <section class="ph">
+    <div class="wrap ph__in">
+      <div class="crumb"><a href="/">HOME</a><span>/</span><span>DASHBOARD</span></div>
+      <h1>لوحة التحكم.</h1>
+      <p class="t-lead">نظرة سريعة على الموقع: الصفحات، حجم المحتوى، وفين كل حاجة بتتعدل. الصفحة دي داخلية — مش في القائمة ومش في السايت ماب ومش هتظهر في جوجل.</p>
+      <div class="ph__meta"><span>noindex</span><span>مش في السايت ماب</span><span>تتحدث مع كل بناء</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="eyebrow"><span class="en-l">OVERVIEW</span></div>
+      <div class="dash__stats">
+        <div class="dstat"><b>5</b><span>صفحات منشورة</span></div>
+        <div class="dstat"><b>7</b><span>خدمات مشروحة</span></div>
+        <div class="dstat"><b>10</b><span>مشاريع في البورتفوليو</span></div>
+        <div class="dstat"><b>1,918</b><span>كلمة عربية في الصفحات</span></div>
+        <div class="dstat"><b dir="ltr">384 KB</b><span>حجم الموقع كله</span></div>
+        <div class="dstat"><b>6</b><span>خط مستضاف عندنا</span></div>
+      </div>
+
+      <table class="dtable">
+        <thead><tr><th>المسار</th><th>الصفحة</th><th>العنوان في التاب</th><th>كلمات</th><th>حجم</th></tr></thead>
+        <tbody>
+      <tr>
+        <td class="dp"><a href="/">/</a></td>
+        <td class="dl">الرئيسية</td>
+        <td class="dt">SITEORA — استوديو تصميم: من فكرة متلخبطة لرؤية واضحة</td>
+        <td class="dn">593</td>
+        <td class="dn">32 KB</td>
+      </tr>
+      <tr>
+        <td class="dp"><a href="/services.html">/services.html</a></td>
+        <td class="dl">الخدمات</td>
+        <td class="dt">الخدمات — SITEORA | هوية، براندينج، لوجو، مواقع، سوشيال، بوسترات، تجارب</td>
+        <td class="dn">523</td>
+        <td class="dn">17 KB</td>
+      </tr>
+      <tr>
+        <td class="dp"><a href="/work.html">/work.html</a></td>
+        <td class="dl">شغلنا</td>
+        <td class="dt">شغلنا — SITEORA | عشرة مشاريع: مواقع، إعلانات، هوية، سوشيال</td>
+        <td class="dn">246</td>
+        <td class="dn">15 KB</td>
+      </tr>
+      <tr>
+        <td class="dp"><a href="/process.html">/process.html</a></td>
+        <td class="dl">إزاي بنفكر</td>
+        <td class="dt">إزاي بنفكر — SITEORA | خمس مراحل من الفكرة للرؤية</td>
+        <td class="dn">387</td>
+        <td class="dn">12 KB</td>
+      </tr>
+      <tr>
+        <td class="dp"><a href="/contact.html">/contact.html</a></td>
+        <td class="dl">يلا نتكلم</td>
+        <td class="dt">يلا نتكلم — SITEORA | ابعت بريف في دقيقة</td>
+        <td class="dn">169</td>
+        <td class="dn">9 KB</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow"><span class="en-l">WHERE THINGS LIVE</span></div>
+      <h2 class="t-h2" style="margin-top:10px">فين تعدل إيه</h2>
+      <div class="dgrid">
+        <div class="dcard">
+          <h4>الصفحة الرئيسية</h4>
+          <p>كل أقسامها في ملف واحد: الهيرو، الخدمات، الشغل، إزاي بنفكر، والدعوة الأخيرة. النصوص العربية مكتوبة زي ما هي في الـ HTML.</p>
+          <code>index.html</code>
+        </div>
+        <div class="dcard">
+          <h4>الصفحات الداخلية</h4>
+          <p>الأربع صفحات (الخدمات، شغلنا، إزاي بنفكر، يلا نتكلم) بتتولد من سكربت واحد عشان الهيدر والفوتر يفضلوا متطابقين. عدّل في السكربت مش في الصفحة.</p>
+          <code>gen.py</code>
+        </div>
+        <div class="dcard">
+          <h4>المشاريع</h4>
+          <p>كل مشروع سطر واحد: الاسم، التصنيف، نوع الشغل، والتاجات. زوّد سطر وهتلاقيه ظهر في شغلنا وفي عدّاد الفلاتر.</p>
+          <code>PROJECTS = [ ... ]</code>
+        </div>
+        <div class="dcard">
+          <h4>الخدمات والمراحل</h4>
+          <p>الخدمة السبع والمراحل الخمس كل واحدة عبارة عن: العنوان، الوصف، إيه اللي بنعمله، وإيه اللي بتاخده.</p>
+          <code>SERVICES / STAGES</code>
+        </div>
+        <div class="dcard">
+          <h4>الشكل والألوان</h4>
+          <p>الألوان والخطوط في متغيرات واحدة فوق ملف الأساس، وأقسام الصفحة الرئيسية في ملف تاني، والصفحات الداخلية في التالت.</p>
+          <code>assets/css/base.css</code>
+        </div>
+        <div class="dcard">
+          <h4>الحركة</h4>
+          <p>سكربت واحد صغير: الهيدر، قائمة الموبايل، الظهور مع السكرول، كاروسيل الشغل، وباني البريف. من غير أي مكتبة خارجية.</p>
+          <code>assets/js/site.js</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow"><span class="en-l">SHIPPED</span></div>
+      <h2 class="t-h2" style="margin-top:10px">اللي خلص</h2>
+      <ul class="dlist">
+        <li><span class="dtick">✓</span><span><b>عربي أول واتجاه صح.</b> الصفحات كلها RTL، والأرقام عربية-هندية، والليبلات الإنجليزية معزولة بـ dir="ltr" عشان متتلخبطش مع العربي.</span></li>
+        <li><span class="dtick">✓</span><span><b>خطوط مستضافة عندنا.</b> 6 ملف woff2 جوه الموقع، من غير أي طلب لجوجل فونتس، ومعاها preload للخطوط الأساسية.</span></li>
+        <li><span class="dtick">✓</span><span><b>SEO أساسي لكل صفحة.</b> عنوان، وصف، canonical، وأوبن جراف، وJSON-LD للاستوديو على الرئيسية.</span></li>
+        <li><span class="dtick">✓</span><span><b>sitemap.xml و robots.txt.</b> الخمس صفحات مسجلة، واللوحة دي مستثناة.</span></li>
+        <li><span class="dtick">✓</span><span><b>من غير فريمورك.</b> HTML وCSS وJS عاديين. الموقع كله 384 كيلوبايت.</span></li>
+        <li><span class="dtick">✓</span><span><b>اتشاف على 1440 و390.</b> كل صفحة اتفتحت واتصوّرت على المقاسين قبل التسليم.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow"><span class="en-l">NEXT</span></div>
+      <h2 class="t-h2" style="margin-top:10px">أفكار للتطوير</h2>
+      <p class="t-lead" style="max-width:60ch">دي حاجات ناقصة عشان الموقع يبقى أقوى، ومحتاجة حاجة منك مش من الكود:</p>
+      <ul class="dlist dlist--todo">
+        <li><span class="dtick">·</span><span><b>صور حقيقية للشغل.</b> البلايتس دلوقتي رسومات بتوضح نوع الشغل، وأول حاجة تكسب منك صور للمشاريع الحقيقية.</span></li>
+        <li><span class="dtick">·</span><span><b>صفحة حالة لكل مشروع.</b> المشروع دلوقتي كارت. لما يبقى فيه صور، كل واحد يستاهل صفحة بحكايته.</span></li>
+        <li><span class="dtick">·</span><span><b>نسخة إنجليزية.</b> الموقع عربي أول، ونسخة إنجليزية هتفتح شغل بره مصر.</span></li>
+        <li><span class="dtick">·</span><span><b>مدونة أو ملاحظات.</b> صفحة مقالة واحدة كل شهر بتخلي جوجل يزور الموقع أكتر.</span></li>
+        <li><span class="dtick">·</span><span><b>لينكات السوشيال الحقيقية.</b> الفوتر فيه واتساب بس؛ لو فيه انستجرام أو بيهانس، مكانهم جاهز.</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <p class="ftr__tag">فكرتك…<br>بقت رؤية.</p>
+        <p class="t-sm" style="color:#8C93AC;max-width:30ch">استوديو تصميم: بنفهم الفكرة، بنرتبها، وبنحوّلها لرؤية تتشاف.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="/">الرئيسية</a></li>
+          <li><a href="/services.html">الخدمات</a></li>
+          <li><a href="/work.html">شغلنا</a></li>
+          <li><a href="/process.html">إزاي بنفكر</a></li>
+          <li><a href="/contact.html">يلا نتكلم</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a class="ftr__num" href="https://wa.me/201032878198">01032878198</a></li>
+          <li><a class="ftr__num" href="https://wa.me/201066357646">01066357646</a></li>
+          <li><a href="/contact.html">ابعت بريف</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ftr__mark" aria-hidden="true">
+      <svg viewBox="0 0 1200 190" role="presentation">
+        <defs>
+          <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.35" fill="#7652D6"/></pattern>
+          <mask id="wordmask"><text x="50%" y="76%" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="200" letter-spacing="6" fill="#fff">SITEORA</text></mask>
+        </defs>
+        <rect width="1200" height="190" fill="url(#dots)" mask="url(#wordmask)"/>
+      </svg>
+    </div>
+
+    <div class="ftr__legal">
+      <span>© <span class="num">2026</span> SITEORA — كل الحقوق محفوظة</span>
+      <span class="en">BUILD · DESIGN · GROW</span>
+      <span>صنع في مصر</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
