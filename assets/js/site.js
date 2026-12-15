@@ -116,19 +116,13 @@
     var arabic = function (n) { return String(n).split('').map(function (d) { return ar[+d]; }).join(''); };
     var travel = 0, pinTopAbs = 0, lastIdx = -1, ticking = false;
 
-    function measure() {
-      travel = Math.max(0, track.scrollWidth - innerWidth);
-      pinTopAbs = pin.getBoundingClientRect().top + scrollY;
-      pin.style.height = reduce.matches ? 'auto' : (innerHeight + travel * 1.05) + 'px';
-      if (reduce.matches) track.style.transform = '';
-      update();
+    var phone = matchMedia('(max-width:760px)');
+    function stripProgress() {
+      var max = track.scrollWidth - track.clientWidth;
+      if (max <= 0) return 0;
+      return Math.min(1, Math.max(0, Math.abs(track.scrollLeft) / max));
     }
-    function update() {
-      ticking = false;
-      if (reduce.matches) return;
-      var h = pin.offsetHeight - innerHeight;
-      var p = h > 0 ? Math.min(1, Math.max(0, (scrollY - pinTopAbs) / h)) : 0;
-      track.style.transform = 'translate3d(' + (p * travel).toFixed(1) + 'px,0,0)';
+    function paint(p) {
       if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
       var idx = Math.round(p * (plates.length - 1));
       if (idx !== lastIdx) {
@@ -137,10 +131,38 @@
         if (now) now.textContent = ('0' + (idx + 1)).slice(-2);
       }
     }
+    function measure() {
+      if (phone.matches || reduce.matches) {
+        pin.style.height = 'auto';
+        track.style.transform = '';
+        paint(phone.matches ? stripProgress() : 0);
+        return;
+      }
+      travel = Math.max(0, track.scrollWidth - innerWidth);
+      pinTopAbs = pin.getBoundingClientRect().top + scrollY;
+      pin.style.height = (innerHeight + travel * 1.05) + 'px';
+      update();
+    }
+    function update() {
+      ticking = false;
+      if (reduce.matches) return;
+      if (phone.matches) { paint(stripProgress()); return; }
+      var h = pin.offsetHeight - innerHeight;
+      var p = h > 0 ? Math.min(1, Math.max(0, (scrollY - pinTopAbs) / h)) : 0;
+      track.style.transform = 'translate3d(' + (p * travel).toFixed(1) + 'px,0,0)';
+      paint(p);
+    }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', measure);
     addEventListener('load', measure);
+    track.addEventListener('scroll', function () {
+      if (!phone.matches || ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }, { passive: true });
+    if (phone.addEventListener) phone.addEventListener('change', measure);
+    else if (phone.addListener) phone.addListener(measure);
     measure();
   }
 

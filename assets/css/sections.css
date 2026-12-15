@@ -254,3 +254,26 @@
 }
 .work__pin{position:relative;z-index:1}
 .close__in{z-index:2}
+
+/* ---------- phones: the work strip reads natively, no pinned dead scroll ---------- */
+@media (max-width:760px){
+  .work__pin{height:auto!important}
+  .work__stage{position:static;height:auto;overflow:visible;padding-block:clamp(34px,9vw,52px) clamp(24px,6vw,36px)}
+  .work__head{margin-bottom:16px}
+  .work__track{
+    overflow-x:auto;overflow-y:hidden;transform:none!important;will-change:auto;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;-ms-overflow-style:none;
+    gap:14px;padding-block:2px 12px;scroll-padding-inline:var(--gut);
+    align-items:flex-start;
+  }
+  .work__track::-webkit-scrollbar{display:none;height:0}
+  .plate{flex:0 0 84vw;height:auto;align-self:flex-start;scroll-snap-align:center;scroll-snap-stop:always}
+  .plate__link{flex:0 0 auto;min-height:0}
+  .plate.is-on{transform:none;box-shadow:0 30px 60px -50px rgba(0,0,0,.9)}
+  .plate__media{flex:none;aspect-ratio:3/2;min-height:0}
+  .plate__media--poster{aspect-ratio:3/2;background:#0C0C0F}
+  .plate__media img{object-position:center}
+  .plate__cap{padding:12px 14px 13px}
+  .work__note{margin-top:14px}
+}
