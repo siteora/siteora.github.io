@@ -8,13 +8,40 @@
   /* ---------- header ---------- */
   var hdr = doc.getElementById('hdr');
   var darkHero = doc.body.dataset.hero === 'dark';
+  var overDark = false;
   function hdrState() {
     if (!hdr) return;
-    var solid = !darkHero || scrollY > 32;
-    hdr.classList.toggle('is-solid', solid);
+    var atTop = scrollY <= 8;
+    var solid = !overDark && (!darkHero || !atTop);
+    hdr.classList.toggle('is-solid', solid && !overDark);
+    hdr.classList.toggle('is-over-dark', overDark && !atTop);
   }
   hdrState();
   addEventListener('scroll', hdrState, { passive: true });
+
+  /* the header turns dark over any dark section, so there is no light seam */
+  var darkZones = [].slice.call(doc.querySelectorAll('.hero, .work, .close, .cs-hero, .ftr'));
+  if (hdr && darkZones.length && 'IntersectionObserver' in window) {
+    var stripIO = null, seen = [];
+    function watchDark() {
+      if (stripIO) stripIO.disconnect();
+      var h = hdr.offsetHeight || 72;
+      var bottom = Math.max(0, innerHeight - h - 2);
+      seen = [];
+      stripIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var i = seen.indexOf(en.target);
+          if (en.isIntersecting && i < 0) seen.push(en.target);
+          else if (!en.isIntersecting && i >= 0) seen.splice(i, 1);
+        });
+        overDark = seen.length > 0;
+        hdrState();
+      }, { rootMargin: '-' + (h - 1) + 'px 0px -' + bottom + 'px 0px' });
+      darkZones.forEach(function (z) { stripIO.observe(z); });
+    }
+    watchDark();
+    addEventListener('resize', watchDark);
+  }
 
   /* ---------- mobile menu ---------- */
   var burger = doc.getElementById('burger');

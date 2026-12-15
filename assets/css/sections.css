@@ -183,7 +183,7 @@
 /* ============ CLOSING ============ */
 .close{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
 .close__in{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,64px);align-items:center}
-.close h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.6vw,64px);line-height:1.2;margin:0}
+.close h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.6vw,64px);line-height:1.2;margin:0;text-wrap:balance}
 .close h2 em{font-style:normal;color:var(--iris-soft)}
 .close p{margin:18px 0 0;color:#B8B8C1;max-width:42ch;font-size:clamp(15px,1.15vw,17px);line-height:2}
 .close__cards{display:grid;gap:12px}
@@ -232,3 +232,25 @@
 .svc::after{background:var(--grad)}
 .work__bar i{background:var(--grad)}
 .hero__dot{background:var(--acc-cyan);box-shadow:0 0 0 3px rgba(63,228,255,.14)}
+
+/* ---------- ambient background: slow light that keeps the page alive ---------- */
+.hero__bg::after{
+  content:"";position:absolute;inset:-18%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(34% 30% at 62% 28%,rgba(63,228,255,.16),transparent 66%),
+    radial-gradient(30% 26% at 30% 70%,rgba(138,43,245,.14),transparent 68%);
+  animation:ambDrift2 26s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.hero__grid{position:relative;z-index:1}
+.work{overflow:clip}
+.work::before,.close::before{
+  content:"";position:absolute;inset:-25%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(36% 34% at 26% 34%,rgba(63,228,255,.11),transparent 62%),
+    radial-gradient(34% 32% at 74% 66%,rgba(138,43,245,.13),transparent 66%);
+  animation:ambDrift 32s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.work__pin{position:relative;z-index:1}
+.close__in{z-index:2}
