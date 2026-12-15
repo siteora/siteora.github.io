@@ -6,7 +6,7 @@
 <title>SITEORA — استوديو تصميم: من فكرة متلخبطة لرؤية واضحة</title>
 <meta name="description" content="SITEORA استوديو تصميم مصري: بنفهم الفكرة، بنرتبها، وبنحوّلها لرؤية تتشاف. هوية بصرية، براندينج، لوجو، مواقع، سوشيال، بوسترات، وتجارب رقمية.">
 <link rel="canonical" href="https://siteora.github.io/">
-<meta name="theme-color" content="#101A35">
+<meta name="theme-color" content="#08080A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SITEORA">
 <meta property="og:locale" content="ar_EG">
@@ -21,6 +21,13 @@
 <link rel="preload" href="/assets/fonts/plexarabic-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/spacegrotesk-500-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/intro.css">
+<script>(function(){try{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(sessionStorage.getItem('siteora:intro')) return;
+  document.documentElement.classList.add('intro-pending');
+  setTimeout(function(){document.documentElement.classList.remove('intro-pending');},6000);
+}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/css/sections.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"SITEORA","alternateName":"SITEORA Studio","url":"https://siteora.github.io/","image":"https://siteora.github.io/assets/img/og.png","description":"استوديو تصميم مصري: هوية بصرية، براندينج، تصميم لوجو، مواقع، تصميمات سوشيال، بوسترات إعلانية، وتجارب رقمية إبداعية.","areaServed":"EG","currenciesAccepted":"EGP","telephone":["+201032878198","+201066357646"],"address":{"@type":"PostalAddress","addressCountry":"EG"},"knowsLanguage":["ar","en"]}
@@ -71,15 +78,12 @@
     <div class="hero__bg" aria-hidden="true"><div class="hero__grid"></div></div>
     <div class="hero__in">
       <div class="hero__copy">
-        <div class="hero__eyebrow" data-reveal>
-          <b>SITEORA</b><span class="hero__dot"></span><span>استوديو تصميم — مصر</span>
-        </div>
         <h1 id="hero-title">
           <span class="w"><i style="--i:0">فكرتك…</i></span><br>
           <span class="w"><i style="--i:1">بقت</i></span>
           <span class="w"><i class="accent" style="--i:2">رؤية.</i></span>
         </h1>
-        <p class="hero__lead" data-reveal style="--i:2">مش لازم فكرتك تكون جاهزة. احكيلنا اللي في دماغك — إحنا بنفهم، بنرتب، وبنحوّله لرؤية تتشاف.</p>
+        <p class="hero__lead" data-reveal style="--i:2">استوديو تصميم في مصر. بنعمل مواقع، هويات بصرية، وحملات إعلانية للشركات اللي محتاجة شكل يليق بشغلها.</p>
         <div class="hero__cta" data-reveal style="--i:3">
           <a class="btn btn--iris" href="/contact.html">احكيلنا إيه اللي في دماغك
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
@@ -90,21 +94,28 @@
 
       <div class="eye" id="eye" aria-hidden="true">
         <div class="eye__glow"></div>
-        <div class="eye-orbit">
-          <span>SITEORA · VISION SYSTEM</span><span>EYE + S</span>
-        </div>
         <svg viewBox="-520 -330 1040 660" role="presentation">
-          <path class="eye-line" d="M-500 0 Q 0 -350 500 0 Q 0 350 -500 0Z" stroke-dasharray="2 12" stroke-opacity=".5"/>
-          <path class="eye-shell" d="M-470 0 Q 0 -320 470 0 Q 0 320 -470 0Z"/>
-          <clipPath id="eyeClip"><path d="M-470 0 Q 0 -320 470 0 Q 0 320 -470 0Z"/></clipPath>
+          <defs>
+            <radialGradient id="irisGrad" cx=".42" cy=".36" r=".74">
+              <stop offset="0" stop-color="#3FE4FF" stop-opacity=".30"/>
+              <stop offset=".55" stop-color="#1E5BFF" stop-opacity=".18"/>
+              <stop offset="1" stop-color="#8A2BF5" stop-opacity=".05"/>
+            </radialGradient>
+            <clipPath id="eyeClip"><path d="M-470 0C-250 -262 250 -262 470 0 250 262 -250 262 -470 0Z"/></clipPath>
+          </defs>
+          <g class="eye-construct">
+            <path d="M-512 0H512"/>
+            <path d="M-470 -18v36M470 -18v36"/>
+          </g>
+          <path class="eye-shell" d="M-470 0C-250 -262 250 -262 470 0 250 262 -250 262 -470 0Z"/>
           <g clip-path="url(#eyeClip)">
             <g class="eye-iris" id="eyeIris">
-              <circle r="196" fill="#7652D6" fill-opacity=".14"/>
-              <circle class="eye-ring" r="152"/>
-              <circle class="eye-ring eye-ring--dash" r="122"/>
-              <circle class="eye-ticks" r="174" fill="none" stroke="#A78BFA" stroke-width="7" stroke-dasharray="2 21" stroke-opacity=".5"/>
-              <circle class="eye-pupil" r="62"/>
-              <circle class="eye-spark" cx="-20" cy="-22" r="10"/>
+              <circle r="150" fill="url(#irisGrad)"/>
+              <circle class="eye-ring" r="150"/>
+              <path class="eye-str" d="M122.0 0.0L146.0 0.0M117.8 31.6L141.0 37.8M105.7 61.0L126.4 73.0M86.3 86.3L103.2 103.2M61.0 105.7L73.0 126.4M31.6 117.8L37.8 141.0M0.0 122.0L0.0 146.0M-31.6 117.8L-37.8 141.0M-61.0 105.7L-73.0 126.4M-86.3 86.3L-103.2 103.2M-105.7 61.0L-126.4 73.0M-117.8 31.6L-141.0 37.8M-122.0 0.0L-146.0 0.0M-117.8 -31.6L-141.0 -37.8M-105.7 -61.0L-126.4 -73.0M-86.3 -86.3L-103.2 -103.2M-61.0 -105.7L-73.0 -126.4M-31.6 -117.8L-37.8 -141.0M-0.0 -122.0L-0.0 -146.0M31.6 -117.8L37.8 -141.0M61.0 -105.7L73.0 -126.4M86.3 -86.3L103.2 -103.2M105.7 -61.0L126.4 -73.0M117.8 -31.6L141.0 -37.8"/>
+              <g class="eye-ticks"><path d="M0 -150v-15M0 150v15M-150 0h-15M150 0h15"/></g>
+              <circle class="eye-pupil" r="52"/>
+              <circle class="eye-spark" cx="-17" cy="-19" r="7"/>
             </g>
           </g>
         </svg>
@@ -112,13 +123,12 @@
     </div>
 
     <div class="hero__foot" data-reveal="fade">
-      <div class="hero__ticker" dir="ltr"><span>BUILD</span><i></i><span>DESIGN</span><i></i><span>GROW</span></div>
       <div class="hero__scroll"><span>القصة بتبدأ من هنا</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </div>
       <a class="hero__scroll ftr__num" href="https://wa.me/201032878198">01032878198</a>
     </div>
-  </section>
+    </section>
 
   <!-- ============ PROOF ============ -->
   <section class="section section--tight proof" aria-label="أرقام عن SITEORA">
@@ -128,10 +138,9 @@
         <div class="stat" data-reveal style="--i:0"><div class="stat__n">٧</div><div class="stat__l">خدمات بنسلّمها</div></div>
         <div class="stat" data-reveal style="--i:1"><div class="stat__n">١٠</div><div class="stat__l">مشاريع اشتغلنا عليها</div></div>
         <div class="stat" data-reveal style="--i:2"><div class="stat__n">٥</div><div class="stat__l">مراحل في كل مشروع</div></div>
-        <div class="stat" data-reveal style="--i:3"><div class="stat__n">٢</div><div class="stat__l">رقم واتساب للتواصل</div></div>
       </div>
     </div>
-  </section>
+    </section>
 
   <!-- ============ SERVICES ============ -->
   <section class="section" id="services" aria-labelledby="svc-title">
@@ -146,68 +155,46 @@
 
       <div class="svc__grid">
         <article class="svc" data-reveal style="--i:0">
-          <div class="svc__top"><span class="svc__idx">01</span>
-            <div class="svc__art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect class="s" x="6" y="6" width="52" height="52" rx="6"/><rect class="s" x="16" y="16" width="32" height="32" rx="4"/><circle class="f" cx="32" cy="32" r="10"/><circle class="s" cx="32" cy="32" r="10"/></svg></div>
-          </div>
-          <div><h3>هوية بصرية</h3><span class="en-l">Visual Identity</span></div>
-          <p>ألوان وخطوط ونظام بصري موحد على كل حاجة تطلع منك.</p>
+          <span class="svc__idx">01</span>
+          <div class="svc__name"><h3>هوية بصرية</h3><span class="en-l">Visual Identity</span></div>
+          <p class="svc__out">ألوان وخطوط ونظام بصري موحد على كل حاجة تطلع منك.</p>
           <div class="svc__tags"><span>لوجو</span><span>ألوان</span><span>خطوط</span></div>
         </article>
-
         <article class="svc" data-reveal style="--i:1">
-          <div class="svc__top"><span class="svc__idx">02</span>
-            <div class="svc__art" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="s rot" cx="32" cy="32" r="22" stroke-dasharray="4 7"/><circle class="s" cx="32" cy="32" r="12"/><circle class="f" cx="32" cy="32" r="4"/></svg></div>
-          </div>
-          <div><h3>براندينج</h3><span class="en-l">Branding</span></div>
-          <p>شخصية كاملة للبراند: إزاي بيتكلم، بيبان، وبيتفتكر.</p>
+          <span class="svc__idx">02</span>
+          <div class="svc__name"><h3>براندينج</h3><span class="en-l">Branding</span></div>
+          <p class="svc__out">شخصية كاملة للبراند: إزاي بيتكلم، بيبان، وبيتفتكر.</p>
           <div class="svc__tags"><span>نبرة الصوت</span><span>رسالة</span><span>شخصية</span></div>
         </article>
-
         <article class="svc" data-reveal style="--i:2">
-          <div class="svc__top"><span class="svc__idx">03</span>
-            <div class="svc__art" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="s" d="M6 32C16 18 24 14 32 14s16 4 26 18c-10 14-18 18-26 18S16 46 6 32Z"/><circle class="f" cx="32" cy="32" r="8"/><circle class="s" cx="32" cy="32" r="8"/></svg></div>
-          </div>
-          <div><h3>تصميم لوجو</h3><span class="en-l">Logo Design</span></div>
-          <p>علامة بسيطة وقوية تعيش سنين.</p>
+          <span class="svc__idx">03</span>
+          <div class="svc__name"><h3>تصميم لوجو</h3><span class="en-l">Logo Design</span></div>
+          <p class="svc__out">علامة بسيطة وقوية تعيش سنين.</p>
           <div class="svc__tags"><span>علامة</span><span>اختلافات</span><span>دليل استخدام</span></div>
         </article>
-
         <article class="svc" data-reveal style="--i:0">
-          <div class="svc__top"><span class="svc__idx">04</span>
-            <div class="svc__art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect class="s" x="6" y="12" width="52" height="40" rx="5"/><path class="s" d="M6 22h52"/><circle class="f" cx="12" cy="17" r="1.8"/><circle class="f" cx="18" cy="17" r="1.8"/><path class="s" d="M14 32h22M14 40h30"/></svg></div>
-          </div>
-          <div><h3>مواقع</h3><span class="en-l">Websites</span></div>
-          <p>موقع سريع بيحكي شغلك ويجيبلك عملاء.</p>
+          <span class="svc__idx">04</span>
+          <div class="svc__name"><h3>مواقع</h3><span class="en-l">Websites</span></div>
+          <p class="svc__out">موقع سريع بيحكي شغلك ويجيبلك عملاء.</p>
           <div class="svc__tags"><span>تصميم</span><span>تطوير</span><span>سرعة</span></div>
         </article>
-
         <article class="svc" data-reveal style="--i:1">
-          <div class="svc__top"><span class="svc__idx">05</span>
-            <div class="svc__art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect class="s" x="6" y="6" width="22" height="22" rx="4"/><rect class="s" x="36" y="6" width="22" height="22" rx="4"/><rect class="s" x="6" y="36" width="22" height="22" rx="4"/><circle class="f rot" cx="47" cy="47" r="11"/></svg></div>
-          </div>
-          <div><h3>تصميمات سوشيال</h3><span class="en-l">Social Media</span></div>
-          <p>بوستات متسقة بتوقف الإسكرول.</p>
+          <span class="svc__idx">05</span>
+          <div class="svc__name"><h3>تصميمات سوشيال</h3><span class="en-l">Social Media</span></div>
+          <p class="svc__out">بوستات متسقة بتوقف الإسكرول.</p>
           <div class="svc__tags"><span>قوالب</span><span>شبكة نشر</span><span>إيقاع</span></div>
         </article>
-
         <article class="svc" data-reveal style="--i:2">
-          <div class="svc__top"><span class="svc__idx">06</span>
-            <div class="svc__art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect class="s" x="10" y="6" width="34" height="48" rx="3"/><rect class="s d" x="20" y="12" width="34" height="48" rx="3"/><path class="s" d="M28 26h16M28 34h12M28 42h8"/></svg></div>
-          </div>
-          <div><h3>بوسترات إعلانية</h3><span class="en-l">Advertising Posters</span></div>
-          <p>إعلان يوصل الرسالة في ثانية ويبيع.</p>
+          <span class="svc__idx">06</span>
+          <div class="svc__name"><h3>بوسترات إعلانية</h3><span class="en-l">Advertising Posters</span></div>
+          <p class="svc__out">إعلان يوصل الرسالة في ثانية ويبيع.</p>
           <div class="svc__tags"><span>مطبوع</span><span>رقمي</span><span>حملة</span></div>
         </article>
-
-        <article class="svc svc--wide" data-reveal>
-          <div class="svc__art" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="s rot" cx="32" cy="32" r="26" stroke-dasharray="2 6"/><circle class="s" cx="32" cy="32" r="17"/><circle class="f" cx="32" cy="32" r="7"/><circle class="s" cx="58" cy="32" r="3"/></svg></div>
-          <div class="svc__body">
-            <span class="svc__idx">07</span>
-            <h3>تجارب رقمية إبداعية</h3>
-            <span class="en-l">Creative Digital Experiences</span>
-            <p style="margin-top:8px">تجارب تفاعلية زي الموقع اللي إنت فيه دلوقتي — بتخلي الناس تحس بالفكرة، مش بس تشوفها.</p>
-          </div>
-          <div class="svc__tags" style="margin:0;padding:0;max-width:220px"><span>موشن</span><span>تفاعل</span><span>كود خفيف</span></div>
+        <article class="svc" data-reveal style="--i:0">
+          <span class="svc__idx">07</span>
+          <div class="svc__name"><h3>تجارب رقمية إبداعية</h3><span class="en-l">Creative Digital Experiences</span></div>
+          <p class="svc__out">تجارب تفاعلية زي الموقع اللي إنت فيه دلوقتي — بتخلي الناس تحس بالفكرة، مش بس تشوفها.</p>
+          <div class="svc__tags"><span>موشن</span><span>تفاعل</span><span>كود خفيف</span></div>
         </article>
       </div>
     </div>
@@ -226,56 +213,16 @@
         </div>
 
         <div class="work__track" id="workTrack">
-          <article class="plate" data-cat="مواقع">
-            <div class="plate__motif" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="m" x="20" y="34" width="160" height="132" rx="10"/><path class="m" d="M20 62h160"/><rect class="m2" x="40" y="78" width="120" height="40" rx="6"/><path class="m" d="M40 134h90M40 148h60"/></svg></div>
-            <div class="plate__top"><span class="plate__idx">01</span><span class="plate__cat">مواقع</span></div>
-            <div><div class="plate__name">Hassanagc</div><div class="plate__foot"><span>موقع إلكتروني</span><span class="en">WEBSITE</span></div></div>
-          </article>
-          <article class="plate" data-cat="مواقع">
-            <div class="plate__motif" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="m" x="20" y="34" width="160" height="132" rx="10"/><path class="m" d="M78 34v132"/><path class="m" d="M34 60h30M34 76h30M34 92h22"/><path class="m" d="M96 62h60M96 80h44M96 98h52M96 116h36"/></svg></div>
-            <div class="plate__top"><span class="plate__idx">02</span><span class="plate__cat">مواقع</span></div>
-            <div><div class="plate__name">El Sharkawy Tech</div><div class="plate__foot"><span>موقع إلكتروني</span><span class="en">WEBSITE</span></div></div>
-          </article>
-          <article class="plate" data-cat="هوية">
-            <div class="plate__motif" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="m" cx="100" cy="100" r="66"/><circle class="m" cx="100" cy="100" r="46" stroke-dasharray="3 8"/><circle class="m2" cx="100" cy="100" r="24"/><path class="m" d="M100 18v18M100 164v18M18 100h18M164 100h18"/></svg></div>
-            <div class="plate__top"><span class="plate__idx">03</span><span class="plate__cat">هوية</span></div>
-            <div><div class="plate__name">EST El Sharkawy</div><div class="plate__foot"><span>هوية بصرية</span><span class="en">BRANDING</span></div></div>
-          </article>
-          <article class="plate" data-cat="مواقع">
-            <div class="plate__motif" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="m" x="20" y="34" width="160" height="132" rx="10"/><path class="m" d="M20 62h160"/><rect class="m" x="40" y="78" width="36" height="36" rx="5"/><rect class="m" x="86" y="78" width="36" height="36" rx="5"/><rect class="m" x="132" y="78" width="24" height="36" rx="5"/><path class="m" d="M40 132h116M40 146h70"/></svg></div>
-            <div class="plate__top"><span class="plate__idx">04</span><span class="plate__cat">مواقع</span></div>
-            <div><div class="plate__name">Tech Cool</div><div class="plate__foot"><span>موقع إلكتروني</span><span class="en">WEBSITE</span></div></div>
-          </article>
-          <article class="plate" data-cat="مواقع">
-            <div class="plate__motif" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="m" x="20" y="34" width="160" height="132" rx="10"/><path class="m" d="M20 58h160"/><circle class="m" cx="100" cy="104" r="24"/><circle class="m2" cx="100" cy="104" r="10"/><path class="m" d="M64 146h72"/></svg></div>
-            <div class="plate__top"><span class="plate__idx">05</span><span class="plate__cat">مواقع</span></div>
-            <div><div class="plate__name">Label Store</div><div class="plate__foot"><span>موقع إلكتروني</span><span class="en">WEBSITE</span></div></div>
-          </article>
-          <article class="plate" data-cat="مواقع">
-            <div class="plate__motif" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="m" x="30" y="30" width="140" height="140" rx="16"/><circle class="m" cx="100" cy="100" r="34"/><circle class="m2" cx="100" cy="100" r="14"/><path class="m" d="M100 30v22M100 148v22"/></svg></div>
-            <div class="plate__top"><span class="plate__idx">06</span><span class="plate__cat">مواقع</span></div>
-            <div><div class="plate__name">The Cell</div><div class="plate__foot"><span>موقع إلكتروني</span><span class="en">WEBSITE</span></div></div>
-          </article>
-          <article class="plate" data-cat="إعلانات">
-            <div class="plate__motif" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="m" x="34" y="24" width="98" height="140" rx="5"/><rect class="m" x="64" y="40" width="98" height="140" rx="5" stroke-dasharray="4 6"/><path class="m" d="M82 96h62M82 116h42M82 136h54"/></svg></div>
-            <div class="plate__top"><span class="plate__idx">07</span><span class="plate__cat">إعلانات</span></div>
-            <div><div class="plate__name">Center El Mohandes</div><div class="plate__foot"><span>إعلان وبوستر</span><span class="en">POSTER</span></div></div>
-          </article>
-          <article class="plate" data-cat="إعلانات">
-            <div class="plate__motif" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="m" cx="100" cy="86" r="46"/><path class="m" d="M62 124l-10 48 48-22 48 22-10-48"/><path class="m2" d="M100 62v48M76 86h48"/></svg></div>
-            <div class="plate__top"><span class="plate__idx">08</span><span class="plate__cat">إعلانات</span></div>
-            <div><div class="plate__name">Burger House</div><div class="plate__foot"><span>إعلان وبوستر</span><span class="en">POSTER</span></div></div>
-          </article>
-          <article class="plate" data-cat="إعلانات">
-            <div class="plate__motif" aria-hidden="true"><svg viewBox="0 0 200 200"><path class="m" d="M70 58h60v52c0 22-13 34-30 34s-30-12-30-34Z"/><path class="m" d="M100 26v22M84 36h32"/><circle class="m2" cx="100" cy="92" r="12"/><path class="m" d="M58 164h84"/></svg></div>
-            <div class="plate__top"><span class="plate__idx">09</span><span class="plate__cat">إعلانات</span></div>
-            <div><div class="plate__name">Premium Fragrances</div><div class="plate__foot"><span>إعلان فاخر</span><span class="en">LUXURY AD</span></div></div>
-          </article>
-          <article class="plate" data-cat="سوشيال">
-            <div class="plate__motif" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="m" x="26" y="26" width="68" height="68" rx="8"/><rect class="m" x="106" y="26" width="68" height="68" rx="8"/><rect class="m" x="26" y="106" width="68" height="68" rx="8"/><circle class="m2" cx="140" cy="140" r="34"/><path class="m" d="M126 140h28M140 126v28"/></svg></div>
-            <div class="plate__top"><span class="plate__idx">10</span><span class="plate__cat">سوشيال</span></div>
-            <div><div class="plate__name">Step Up Footwear</div><div class="plate__foot"><span>حملة إعلانية</span><span class="en">CAMPAIGN</span></div></div>
-          </article>
+          <article class="plate" data-cat="مواقع"><div class="plate__media"><img src="/assets/img/work/hassanagc-card.webp" alt="الصفحة الرئيسية لموقع Hassanagc: صالة فاخرة بإضاءة دافئة وعنوان كبير Built, finished and furnished as one." loading="lazy" decoding="async"></div><div class="plate__cap"><div class="plate__row"><span class="plate__idx">01</span><span class="plate__cat">مواقع</span></div><div class="plate__name">Hassanagc</div><div class="plate__foot"><span>موقع إلكتروني</span><span class="en">WEBSITE</span></div></div></article>
+          <article class="plate" data-cat="مواقع"><a class="plate__link" href="/work/el-sharkawy-tech.html"><div class="plate__media"><img src="/assets/img/work/el-sharkawy-tech-card.webp" alt="الصفحة الرئيسية لموقع El Sharkawy Tech: أزرق عميق وشعار الشركة في النص." loading="lazy" decoding="async"></div><div class="plate__cap"><div class="plate__row"><span class="plate__idx">02</span><span class="plate__cat">مواقع</span></div><div class="plate__name">El Sharkawy Tech</div><div class="plate__foot"><span>موقع إلكتروني</span><span class="en">WEBSITE</span></div></div></a></article>
+          <article class="plate" data-cat="هوية"><div class="plate__media"><img src="/assets/img/work/est-el-sharkawy-card.webp" alt="شعار EST — El Sharkaqwe Tech: حروف زرقاء على خلفية أسمنتية فاتحة مع وحدة تكييف." loading="lazy" decoding="async"></div><div class="plate__cap"><div class="plate__row"><span class="plate__idx">03</span><span class="plate__cat">هوية</span></div><div class="plate__name">EST El Sharkawy</div><div class="plate__foot"><span>هوية بصرية</span><span class="en">BRANDING</span></div></div></article>
+          <article class="plate" data-cat="مواقع"><a class="plate__link" href="/work/tech-cool.html"><div class="plate__media"><img src="/assets/img/work/tech-cool-card.webp" alt="الصفحة الرئيسية لموقع Tech Cool: تدرج أزرق واللوجو الذهبي وزر اتصال أخضر." loading="lazy" decoding="async"></div><div class="plate__cap"><div class="plate__row"><span class="plate__idx">04</span><span class="plate__cat">مواقع</span></div><div class="plate__name">Tech Cool</div><div class="plate__foot"><span>موقع إلكتروني</span><span class="en">WEBSITE</span></div></div></a></article>
+          <article class="plate" data-cat="مواقع"><a class="plate__link" href="/work/label-store.html"><div class="plate__media"><img src="/assets/img/work/label-store-card.webp" alt="الصفحة الرئيسية لمتجر Label Store: عنوان Original. Imported. Delivered. على خلفية فاتحة." loading="lazy" decoding="async"></div><div class="plate__cap"><div class="plate__row"><span class="plate__idx">05</span><span class="plate__cat">مواقع</span></div><div class="plate__name">Label Store</div><div class="plate__foot"><span>موقع إلكتروني</span><span class="en">WEBSITE</span></div></div></a></article>
+          <article class="plate" data-cat="مواقع"><a class="plate__link" href="/work/the-cell.html"><div class="plate__media"><img src="/assets/img/work/the-cell-card.webp" alt="الصفحة الرئيسية لمنصة THE CELL: أسود وذهبي واسم مس منار بركات." loading="lazy" decoding="async"></div><div class="plate__cap"><div class="plate__row"><span class="plate__idx">06</span><span class="plate__cat">مواقع</span></div><div class="plate__name">The Cell</div><div class="plate__foot"><span>موقع إلكتروني</span><span class="en">WEBSITE</span></div></div></a></article>
+          <article class="plate" data-cat="إعلانات"><div class="plate__media plate__media--blank" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="m" x="20" y="34" width="160" height="132" rx="10"/><path class="m" d="M20 62h160"/><path class="m" d="M40 134h120M40 150h74"/></svg></div><div class="plate__cap"><div class="plate__row"><span class="plate__idx">07</span><span class="plate__cat">إعلانات</span></div><div class="plate__name">Center El Mohandes</div><div class="plate__foot"><span>إعلان وبوستر</span><span class="en">POSTER</span></div></div></article>
+          <article class="plate" data-cat="إعلانات"><div class="plate__media plate__media--blank" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="m" x="20" y="34" width="160" height="132" rx="10"/><path class="m" d="M20 62h160"/><path class="m" d="M40 134h120M40 150h74"/></svg></div><div class="plate__cap"><div class="plate__row"><span class="plate__idx">08</span><span class="plate__cat">إعلانات</span></div><div class="plate__name">Burger House</div><div class="plate__foot"><span>إعلان وبوستر</span><span class="en">POSTER</span></div></div></article>
+          <article class="plate" data-cat="إعلانات"><div class="plate__media plate__media--blank" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="m" x="20" y="34" width="160" height="132" rx="10"/><path class="m" d="M20 62h160"/><path class="m" d="M40 134h120M40 150h74"/></svg></div><div class="plate__cap"><div class="plate__row"><span class="plate__idx">09</span><span class="plate__cat">إعلانات</span></div><div class="plate__name">Premium Fragrances</div><div class="plate__foot"><span>إعلان فاخر</span><span class="en">LUXURY AD</span></div></div></article>
+          <article class="plate" data-cat="سوشيال"><a class="plate__link" href="/work/step-up-footwear.html"><div class="plate__media plate__media--poster"><img src="/assets/img/work/step-up-footwear-card.webp" alt="بوستر حملة Step Up: ELEVATE YOUR STYLE بخط نيون على خلفية مدينة بالليل." loading="lazy" decoding="async"></div><div class="plate__cap"><div class="plate__row"><span class="plate__idx">10</span><span class="plate__cat">سوشيال</span></div><div class="plate__name">Step Up Footwear</div><div class="plate__foot"><span>حملة إعلانية</span><span class="en">CAMPAIGN</span></div></div></a></article>
         </div>
 
         <div class="work__note">
@@ -348,12 +295,12 @@
             <path class="eye-shell" d="M-470 0 Q 0 -320 470 0 Q 0 320 -470 0Z"/>
             <clipPath id="eyeClip2"><path d="M-470 0 Q 0 -320 470 0 Q 0 320 -470 0Z"/></clipPath>
             <g clip-path="url(#eyeClip2)">
-              <circle r="196" fill="#7652D6" fill-opacity=".08"/>
+              <circle r="196" fill="url(#eyeGrad)" fill-opacity=".5"/>
               <circle class="eye-ring" r="152"/>
               <circle class="eye-ring eye-ring--dash" r="122"/>
-              <circle class="eye-ticks" r="174" fill="none" stroke="#7652D6" stroke-width="7" stroke-dasharray="2 21" stroke-opacity=".45"/>
+              <circle class="eye-ticks" r="174" fill="none" stroke="#1E5BFF" stroke-width="7" stroke-dasharray="2 21" stroke-opacity=".45"/>
               <circle class="eye-pupil" r="62"/>
-              <circle cx="-20" cy="-22" r="10" fill="#F7F8FC"/>
+              <circle cx="-20" cy="-22" r="10" fill="#F6F7F9"/>
             </g>
           </svg>
           <span class="ident__cap">EYE + S · THE MARK</span>
@@ -363,12 +310,12 @@
           <div class="spec__row" data-reveal style="--i:0">
             <div class="spec__lab">Palette</div>
             <div class="swatches">
-              <div class="sw"><i style="background:#F7F8FC"></i>F7F8FC</div>
-              <div class="sw"><i style="background:#101A35"></i>101A35</div>
-              <div class="sw"><i style="background:#7652D6"></i>7652D6</div>
-              <div class="sw"><i style="background:#A78BFA"></i>A78BFA</div>
-              <div class="sw"><i style="background:#E1E2EC"></i>E1E2EC</div>
-              <div class="sw"><i style="background:#172344"></i>172344</div>
+              <div class="sw"><i style="background:#08080A"></i>08080A</div>
+              <div class="sw"><i style="background:#F6F7F9"></i>F6F7F9</div>
+              <div class="sw"><i style="background:#3FE4FF"></i>3FE4FF</div>
+              <div class="sw"><i style="background:#1E5BFF"></i>1E5BFF</div>
+              <div class="sw"><i style="background:#8A2BF5"></i>8A2BF5</div>
+              <div class="sw"><i style="background:#D14BFB"></i>D14BFB</div>
             </div>
           </div>
           <div class="spec__row" data-reveal style="--i:1">
@@ -421,7 +368,7 @@
     <div class="ftr__top">
       <div>
         <p class="ftr__tag">فكرتك…<br>بقت رؤية.</p>
-        <p class="t-sm" style="color:#8C93AC;max-width:30ch">استوديو تصميم: بنفهم الفكرة، بنرتبها، وبنحوّلها لرؤية تتشاف.</p>
+        <p class="t-sm" style="color:#8B8B95;max-width:30ch">استوديو تصميم: بنفهم الفكرة، بنرتبها، وبنحوّلها لرؤية تتشاف.</p>
       </div>
       <div>
         <h4>Pages</h4>
@@ -445,8 +392,9 @@
 
     <div class="ftr__mark" aria-hidden="true">
       <svg viewBox="0 0 1200 190" role="presentation">
+        <defs><linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3FE4FF"/><stop offset=".36" stop-color="#1E5BFF"/><stop offset=".72" stop-color="#8A2BF5"/><stop offset="1" stop-color="#D14BFB"/></linearGradient></defs>
         <defs>
-          <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.35" fill="#7652D6"/></pattern>
+          <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1.35" fill="url(#markGrad)"/></pattern>
           <mask id="wordmask"><text x="50%" y="76%" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="200" letter-spacing="6" fill="#fff">SITEORA</text></mask>
         </defs>
         <rect width="1200" height="190" fill="url(#dots)" mask="url(#wordmask)"/>
@@ -462,5 +410,6 @@
 </footer>
 
 <script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/intro.js" defer></script>
 </body>
 </html>
