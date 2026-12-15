@@ -202,3 +202,10 @@
   .foot__in{padding-block:36px 20px}
 }
 @media (min-width:901px){.nav__menu{display:none}}
+
+/* ---------- intro chips: keep every chip inside a phone screen ---------- */
+@media (max-width:560px){
+  .chip{font-size:.7rem;padding:5px 8px;gap:5px}
+  .chip{transform:translate(-50%,-50%) translate(calc(var(--x) * .74vw),calc(var(--y) * .74vh)) rotate(calc(var(--r) * 1deg))}
+  .intro[data-step="3"] .chip{transform:translate(-50%,-50%) translate(calc(var(--x) * 1.55vw),calc(var(--y) * 1.55vh)) rotate(calc(var(--r) * 2deg)) scale(.8)}
+}
