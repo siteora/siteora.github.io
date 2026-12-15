@@ -3,6 +3,7 @@
   var doc = document;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
   var root = doc.documentElement;
+  var EN = root.lang === 'en';
 
   /* ---------- header ---------- */
   var hdr = doc.getElementById('hdr');
@@ -29,6 +30,7 @@
   addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
   /* ---------- reveal on scroll ---------- */
+  var small = matchMedia('(max-width:760px)').matches;
   var targets = [].slice.call(doc.querySelectorAll('[data-reveal]'));
   if (reduce.matches || !('IntersectionObserver' in window)) {
     targets.forEach(function (el) { el.classList.add('is-in'); });
@@ -39,7 +41,9 @@
         en.target.classList.add('is-in');
         io.unobserve(en.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }, small
+      ? { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
+      : { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     targets.forEach(function (el) { io.observe(el); });
   }
 
@@ -62,6 +66,16 @@
       ey = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
       if (!raf) raf = requestAnimationFrame(loop);
     }, { passive: true });
+  }
+
+  /* ---------- eye reacts as the hero leaves (IO, no scroll handler) ---------- */
+  var heroEl = doc.querySelector('.hero');
+  if (eye && heroEl && 'IntersectionObserver' in window && !reduce.matches) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        eye.classList.toggle('is-scrolled', en.intersectionRatio < 0.45);
+      });
+    }, { threshold: [0, 0.45, 0.8] }).observe(heroEl);
   }
 
   /* ---------- work: pinned horizontal carousel (RTL: content moves right) ---------- */
@@ -116,7 +130,7 @@
         var b = s.querySelector('.step__h');
         if (b) b.setAttribute('aria-expanded', k === i ? 'true' : 'false');
       });
-      if (procNum) procNum.textContent = arabic2(i + 1);
+      if (procNum) procNum.textContent = EN ? String(i + 1) : arabic2(i + 1);
       var segs = doc.querySelectorAll('#procSegs i');
       segs.forEach(function (sg, k) { sg.classList.toggle('on', k <= i); });
       if (procNow) procNow.textContent = steps[i].querySelector('.step__t').textContent;
@@ -157,15 +171,21 @@
     var out = doc.getElementById('briefOut');
     var waA = doc.getElementById('waA');
     var waB = doc.getElementById('waB');
-    var LABELS = [
+    var LABELS = EN ? [
+      ['name', 'Name'], ['brand', 'Brand / business'], ['link', 'Link'],
+      ['need', 'I want to make'], ['goal', 'Goal'], ['mood', 'Mood / style'],
+      ['colors', 'Colours'], ['refs', 'References'], ['no', "Don't want"],
+      ['story', 'The story of the business']
+    ] : [
       ['name', 'الاسم'], ['brand', 'البراند / النشاط'], ['link', 'لينك'],
       ['need', 'عايز أعمل'], ['goal', 'الهدف'], ['mood', 'المود'],
       ['colors', 'ألوان'], ['refs', 'ريفرنسات'], ['no', 'مش عايز'],
       ['story', 'حكاية النشاط']
     ];
+    var HEAD = EN ? 'Brief from the SITEORA site' : 'بريف من موقع SITEORA';
     var NUM_A = '201032878198', NUM_B = '201066357646';
     function build() {
-      var lines = ['بريف من موقع SITEORA', ''];
+      var lines = [HEAD, ''];
       LABELS.forEach(function (pair) {
         var el = form.elements[pair[0]];
         var v = el && el.value ? el.value.trim() : '';
@@ -176,7 +196,9 @@
       if (out) {
         out.textContent = has ? text : '';
         if (!has) {
-          out.innerHTML = '<span class="brief__empty">بيتكوّن وانت بتكتب… املا اللي تحبه وسيب الباقي.</span>';
+          out.innerHTML = '<span class="brief__empty">' + (EN
+            ? 'It builds as you type… fill in what you like and leave the rest.'
+            : 'بيتكوّن وانت بتكتب… املا اللي تحبه وسيب الباقي.') + '</span>';
         }
       }
       var q = has ? '?text=' + encodeURIComponent(text) : '';

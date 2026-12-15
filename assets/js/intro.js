@@ -18,7 +18,15 @@
 
   try { if (sessionStorage.getItem(KEY)) { finish(false); return; } } catch (e) {}
 
-  var CHIPS = [
+  var EN = document.documentElement.lang === 'en';
+  var CHIPS = EN ? [
+    ['idea', -30, -26, -34, -30], ['Brand', -14, -34, -8, -36], ['identity', 4, -32, 2, -34],
+    ['Vision', 22, -28, 26, -30], ['logo?', 34, -12, 36, -12], ['no idea where to start', 0, -14, 0, -18],
+    ['too many colours', -36, -6, -38, -6], ['an ad?', 36, 2, 38, 2], ['Ideas', -26, 8, -30, 10],
+    ['Colors', 12, 12, 14, 14], ['a website', -34, 20, -36, 22], ['Mood', 30, 18, 32, 20],
+    ['reference', -12, 26, -14, 28], ['something different', 8, 28, 10, 30], ['Style?', 26, 32, 28, 34],
+    ['when?', -22, 34, -24, 36]
+  ] : [
     ['فكرة', -30, -26, -34, -30], ['Brand', -14, -34, -8, -36], ['هوية', 4, -32, 2, -34],
     ['Vision', 22, -28, 26, -30], ['لوجو؟', 34, -12, 36, -12], ['مش عارف أبدأ منين', 0, -14, 0, -18],
     ['ألوان كتير', -36, -6, -38, -6], ['إعلان؟', 36, 2, 38, 2], ['Ideas', -26, 8, -30, 10],
@@ -51,11 +59,11 @@
 
   var l1 = document.createElement('p');
   l1.className = 'intro__line';
-  l1.textContent = 'أفكارك متلخبطة؟';
+  l1.textContent = EN ? 'Your ideas a mess?' : 'أفكارك متلخبطة؟';
 
   var l2 = document.createElement('p');
   l2.className = 'intro__line';
-  l2.textContent = 'يلا نرتبها سوا.';
+  l2.textContent = EN ? "Let's sort them out together." : 'يلا نرتبها سوا.';
 
   var mark = document.createElement('div');
   mark.className = 'intro__mark';
@@ -68,7 +76,7 @@
 
   var l3 = document.createElement('p');
   l3.className = 'intro__line';
-  l3.innerHTML = 'فكرتك… <em>بقت رؤية.</em>';
+  l3.innerHTML = EN ? 'Your idea… <em>is now a vision.</em>' : 'فكرتك… <em>بقت رؤية.</em>';
 
   stage.appendChild(l1); stage.appendChild(l2); stage.appendChild(mark); stage.appendChild(l3);
 
@@ -76,7 +84,7 @@
   skip.type = 'button';
   skip.className = 'intro__skip';
   skip.id = 'introSkip';
-  skip.innerHTML = 'تخطى <span class="en">SKIP</span>';
+  skip.innerHTML = EN ? 'Skip' : 'تخطى <span class="en">SKIP</span>';
 
   intro.appendChild(chips);
   intro.appendChild(stage);

@@ -6,6 +6,9 @@
 <title>SITEORA — استوديو تصميم: من فكرة متلخبطة لرؤية واضحة</title>
 <meta name="description" content="SITEORA استوديو تصميم مصري: بنفهم الفكرة، بنرتبها، وبنحوّلها لرؤية تتشاف. هوية بصرية، براندينج، لوجو، مواقع، سوشيال، بوسترات، وتجارب رقمية.">
 <link rel="canonical" href="https://siteora.github.io/">
+<link rel="alternate" hreflang="ar" href="https://siteora.github.io/">
+<link rel="alternate" hreflang="en" href="https://siteora.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://siteora.github.io/">
 <meta name="theme-color" content="#08080A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SITEORA">
@@ -48,10 +51,11 @@
       <a href="/services.html">الخدمات</a>
       <a href="/work.html">شغلنا</a>
       <a href="/process.html">إزاي بنفكر</a>
+          <a class="lang lang--nav" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
     </nav>
     <div class="hdr__end">
       <a class="btn hdr__cta" href="/contact.html">يلا نتكلم</a>
-      <button class="hdr__burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><span></span></button>
+      <a class="lang lang--mob" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a><button class="hdr__burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><span></span></button>
     </div>
   </div>
 </header>
@@ -68,6 +72,7 @@
     <span>واتساب مباشر</span>
     <a class="ftr__num" href="https://wa.me/201032878198">01032878198</a>
     <a class="ftr__num" href="https://wa.me/201066357646">01066357646</a>
+      <a class="lang lang--menu" href="/en/" hreflang="en" lang="en">English</a>
   </div>
 </div>
 
@@ -145,7 +150,7 @@
   <!-- ============ SERVICES ============ -->
   <section class="section" id="services" aria-labelledby="svc-title">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal>
         <div class="sec-head__l">
           <span class="eyebrow">Our services</span>
           <h2 class="t-h2" id="svc-title">الخدمات.</h2>
@@ -204,7 +209,7 @@
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="work__pin" id="workPin">
       <div class="work__stage">
-        <div class="work__head">
+        <div class="work__head" data-reveal>
           <div>
             <span class="eyebrow">Selected work</span>
             <h2 class="t-h2" id="work-title">شغلنا.</h2>
@@ -225,7 +230,7 @@
           <article class="plate" data-cat="سوشيال"><a class="plate__link" href="/work/step-up-footwear.html"><div class="plate__media plate__media--poster"><img src="/assets/img/work/step-up-footwear-card.webp" alt="بوستر حملة Step Up: ELEVATE YOUR STYLE بخط نيون على خلفية مدينة بالليل." loading="lazy" decoding="async"></div><div class="plate__cap"><div class="plate__row"><span class="plate__idx">10</span><span class="plate__cat">سوشيال</span></div><div class="plate__name">Step Up Footwear</div><div class="plate__foot"><span>حملة إعلانية</span><span class="en">CAMPAIGN</span></div></div></a></article>
         </div>
 
-        <div class="work__note">
+        <div class="work__note" data-reveal>
           <span>البلايتس هنا بتوضح نوع الشغل — مش الشكل النهائي للمشروع.</span>
           <div class="work__bar" aria-hidden="true"><i id="workBar"></i></div>
           <a class="link-arrow" href="/work.html">كل المشاريع
@@ -277,62 +282,6 @@
     </div>
   </section>
 
-  <!-- ============ IDENTITY ============ -->
-  <section class="section ident" id="identity" aria-labelledby="ident-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-head__l">
-          <span class="eyebrow">The system</span>
-          <h2 class="t-h2" id="ident-title">النظام اللي بيبني كل حاجة.</h2>
-        </div>
-        <p class="t-body" style="max-width:36ch;margin:0">ده مش ديكور. دي القواعد اللي بيطلع منها كل تصميم بنعمله — للعميل، ولينا.</p>
-      </div>
-
-      <div class="ident__in">
-        <div class="ident__mark" data-reveal>
-          <svg viewBox="-520 -330 1040 660" role="img" aria-label="علامة SITEORA: عين داخل شكل بيضاوي">
-            <path class="eye-line" d="M-500 0 Q 0 -350 500 0 Q 0 350 -500 0Z" stroke-dasharray="2 12" stroke-opacity=".35"/>
-            <path class="eye-shell" d="M-470 0 Q 0 -320 470 0 Q 0 320 -470 0Z"/>
-            <clipPath id="eyeClip2"><path d="M-470 0 Q 0 -320 470 0 Q 0 320 -470 0Z"/></clipPath>
-            <g clip-path="url(#eyeClip2)">
-              <circle r="196" fill="url(#eyeGrad)" fill-opacity=".5"/>
-              <circle class="eye-ring" r="152"/>
-              <circle class="eye-ring eye-ring--dash" r="122"/>
-              <circle class="eye-ticks" r="174" fill="none" stroke="#1E5BFF" stroke-width="7" stroke-dasharray="2 21" stroke-opacity=".45"/>
-              <circle class="eye-pupil" r="62"/>
-              <circle cx="-20" cy="-22" r="10" fill="#F6F7F9"/>
-            </g>
-          </svg>
-          <span class="ident__cap">EYE + S · THE MARK</span>
-        </div>
-
-        <div class="spec">
-          <div class="spec__row" data-reveal style="--i:0">
-            <div class="spec__lab">Palette</div>
-            <div class="swatches">
-              <div class="sw"><i style="background:#08080A"></i>08080A</div>
-              <div class="sw"><i style="background:#F6F7F9"></i>F6F7F9</div>
-              <div class="sw"><i style="background:#3FE4FF"></i>3FE4FF</div>
-              <div class="sw"><i style="background:#1E5BFF"></i>1E5BFF</div>
-              <div class="sw"><i style="background:#8A2BF5"></i>8A2BF5</div>
-              <div class="sw"><i style="background:#D14BFB"></i>D14BFB</div>
-            </div>
-          </div>
-          <div class="spec__row" data-reveal style="--i:1">
-            <div class="spec__lab">Type</div>
-            <div class="typerow"><b>أفكار متلخبطة</b><span>Alexandria 800 · Display</span></div>
-            <div class="typerow"><b class="bodyf">الكلام المتلخبط بيتحول لبريف واضح.</b><span>Plex Arabic 400 · Body</span></div>
-            <div class="typerow"><b class="enf">SITEORA VISION</b><span>Space Grotesk 500 · Label</span></div>
-          </div>
-          <div class="spec__row" data-reveal style="--i:2">
-            <div class="spec__lab">Numerals</div>
-            <div class="numrow"><span>٠</span><span>١</span><span>٢</span><span>٣</span><span>٤</span><span>٥</span><span>٦</span><span>٧</span><span>٨</span><span>٩</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ CLOSING ============ -->
   <section class="section close" aria-labelledby="close-title">
     <div class="wrap close__in">
@@ -346,15 +295,15 @@
         </div>
       </div>
       <div class="close__cards">
-        <a class="close__card" href="https://wa.me/201032878198">
+        <a class="close__card" data-reveal style="--i:0" href="https://wa.me/201032878198">
           <div><b>01032878198</b><small>واتساب مباشر</small></div>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
         </a>
-        <a class="close__card" href="https://wa.me/201066357646">
+        <a class="close__card" data-reveal style="--i:1" href="https://wa.me/201066357646">
           <div><b>01066357646</b><small>واتساب مباشر</small></div>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
         </a>
-        <a class="close__card" href="/work.html">
+        <a class="close__card" data-reveal style="--i:2" href="/work.html">
           <div><b>10</b><small>مشروع نقدر نحكيلك عنهم</small></div>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
         </a>

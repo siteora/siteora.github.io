@@ -225,3 +225,56 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .grad-rule{height:1px;border:0;margin:0;background:var(--grad)}
 @media (prefers-reduced-motion:reduce){.btn--iris:hover{filter:none}}
+
+/* ---------- language toggle (header, next to the menu on mobile) ---------- */
+.lang{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;min-width:46px;padding:0 13px;border:1px solid currentColor;border-radius:999px;
+  font-family:var(--en);font-size:11.5px;font-weight:500;letter-spacing:.12em;line-height:1;
+  opacity:.8;white-space:nowrap;
+  transition:opacity .3s var(--ease),background .3s var(--ease);
+}
+.lang:hover{opacity:1;background:color-mix(in srgb,currentColor 14%,transparent)}
+.hdr__nav a.lang::after{display:none}
+.lang--nav{display:none;margin-inline-start:4px}
+.lang--mob{display:none}
+.lang--menu{
+  margin-inline-start:auto;font-family:var(--body);font-size:13px;letter-spacing:0;
+  border-color:#3A3A45;color:var(--paper);opacity:1;padding:0 16px;
+}
+@media (min-width:761px){.lang--nav{display:inline-flex}}
+@media (max-width:760px){.lang--mob{display:inline-flex}}
+
+/* ---------- eye reacting to scroll (class set by IntersectionObserver) ---------- */
+.eye-shell,.eye__glow{transition:opacity .9s var(--ease-out)}
+.eye.is-scrolled .eye-iris{transform:translateY(18px) scale(.93)}
+.eye.is-scrolled .eye-shell{opacity:.66}
+.eye.is-scrolled .eye__glow{opacity:.5}
+
+/* ---------- more presence on small screens: transform + opacity only ---------- */
+@media (max-width:760px){
+  [data-reveal]{transform:translateY(36px) scale(.99);transition-duration:.7s;transition-delay:calc(var(--i,0)*90ms)}
+  [data-reveal="fade"]{transform:none}
+  [data-reveal].is-in{transform:none}
+  .wcard[data-reveal] .wcard__art img,
+  .svcd__row[data-reveal] .svcd__art{transform:scale(1.05);transition:transform 1s var(--ease-out)}
+  .wcard[data-reveal].is-in .wcard__art img,
+  .svcd__row[data-reveal].is-in .svcd__art{transform:none}
+  .menu a{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+  .menu[data-open="true"] a{opacity:1;transform:none}
+  .menu a:nth-child(2){transition-delay:.05s}
+  .menu a:nth-child(3){transition-delay:.1s}
+  .menu a:nth-child(4){transition-delay:.15s}
+  .menu a:nth-child(5){transition-delay:.2s}
+  .menu__foot{opacity:0;transition:opacity .5s var(--ease-out) .25s}
+  .menu[data-open="true"] .menu__foot{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .menu a,.menu__foot{opacity:1!important;transform:none!important;transition:none!important}
+  .eye.is-scrolled .eye-iris{transform:none}
+}
+
+/* the ghost button sits on the near-black hero as well as on paper */
+.hero .btn--ghost,.close .btn--ghost{border-color:#3A3A45;color:var(--paper)}
+.close .btn--ghost:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.hero .btn--ghost:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}

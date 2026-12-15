@@ -1,0 +1,54 @@
+/* SITEORA — English build.
+   Same design system as the Arabic site: identical surfaces, grid, palette and motion.
+   What changes: LTR flow, and the Latin type doing the display work (Space Grotesk),
+   since the Arabic faces are subset to Arabic glyphs only. No new fonts, no new requests. */
+
+html[lang="en"]{
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"Space Grotesk",system-ui,sans-serif;
+}
+
+/* Latin needs a tighter measure and less leading than the Arabic text face */
+html[lang="en"] body{font-size:clamp(16px,1.02vw,17.5px);line-height:1.72;letter-spacing:-.003em}
+html[lang="en"] .t-display,
+html[lang="en"] .t-h2,
+html[lang="en"] .t-h3,
+html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:-.025em}
+html[lang="en"] .t-lead{line-height:1.65}
+html[lang="en"] .t-body{line-height:1.65}
+html[lang="en"] .t-sm{line-height:1.6}
+html[lang="en"] .hero h1{font-size:clamp(38px,5.8vw,86px);line-height:1.02;letter-spacing:-.038em}
+html[lang="en"] .hero__lead{max-width:44ch;line-height:1.65}
+html[lang="en"] .proof__lead{line-height:1.22;letter-spacing:-.028em}
+html[lang="en"] .svc__out{line-height:1.6}
+html[lang="en"] .step__body p,
+html[lang="en"] .tl__body p,
+html[lang="en"] .svcd p,
+html[lang="en"] .cs-block p{line-height:1.68}
+html[lang="en"] .close h2{line-height:1.08;letter-spacing:-.03em}
+html[lang="en"] .close p{line-height:1.7}
+html[lang="en"] .ftr__tag{line-height:1.12;letter-spacing:-.03em}
+html[lang="en"] .menu a{line-height:1.25}
+html[lang="en"] .cs-tag{line-height:1.24;letter-spacing:-.02em}
+html[lang="en"] .cs-block h2{letter-spacing:-.028em}
+
+/* LTR: the labels and names that were pinned to the RTL edge */
+html[lang="en"] .plate{direction:ltr}
+html[lang="en"] .plate__name{text-align:left}
+html[lang="en"] .wcard__n{text-align:left}
+html[lang="en"] .wcard__d--en{text-align:left}
+html[lang="en"] .cs-name{text-align:left}
+html[lang="en"] .cs-tag--en{text-align:left}
+html[lang="en"] .cs-nav__card b{text-align:left}
+
+/* the service icon sits at the end of the row, as in the Arabic layout */
+html[lang="en"] .svcd__art{margin-inline-start:auto;order:9}
+
+/* arrows point the way the language reads */
+html[lang="en"] .btn:hover svg{transform:translateX(4px)}
+html[lang="en"] .wcard:hover .wcard__go svg{transform:translateX(4px)}
+
+@media (max-width:760px){
+  html[lang="en"] .hero h1{font-size:clamp(32px,9.6vw,48px);line-height:1.06}
+  html[lang="en"] .proof__lead{font-size:clamp(22px,6vw,32px)}
+}
